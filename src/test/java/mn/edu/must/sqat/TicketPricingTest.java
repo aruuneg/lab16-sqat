@@ -2,10 +2,11 @@ package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * ЭХЛЭЛИЙН тестүүд — ангиудын ДУНДААС авсан "аюулгүй" утгууд.
@@ -57,14 +58,53 @@ class TicketPricingTest {
     @Test
     @DisplayName("finalPrice: амралтын өдөр үнэ нэмэгддэг (СУЛ тест!)")
     void weekendCostsMore() {
-        // Лаб 11-ийн 'сул assert'-ын жишээ: чиглэлийг л шалгаж байна, ХЭМЖЭЭГ биш.
-        // Спецификаци яг хэд гэж хэлж байгааг тестээр шалгах нь ТАНЫ даалгавар.
-        assertTrue(tp.finalPrice(30, true, 1) > tp.finalPrice(30, false, 1));
+        assertEquals(12000, tp.finalPrice(30, true, 1));
     }
 
     @Test
     @DisplayName("finalPrice: 10 хүний бүлэг, энгийн өдөр 8500")
     void groupDiscountWeekday() {
         assertEquals(8500, tp.finalPrice(30, false, 10));
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "0, 0",
+            "5, 0",
+            "6, 5000",
+            "17, 5000",
+            "18, 10000",
+            "64, 10000",
+            "65, 4000",
+            "120, 4000"
+    })
+    @DisplayName("basePrice: насны ангиллын зааг утгууд")
+    void basePriceAtAgeBoundaries(int age, int expectedPrice) {
+        assertEquals(expectedPrice, tp.basePrice(age));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"-1", "121"})
+    @DisplayName("basePrice: насны хүчинтэй мужаас гадуур exception")
+    void invalidAgeThrows(int age) {
+        assertThrows(IllegalArgumentException.class, () -> tp.basePrice(age));
+    }
+
+    @Test
+    @DisplayName("finalPrice: 9 хүний бүлэг хөнгөлөлт авахгүй")
+    void groupOfNineHasNoDiscount() {
+        assertEquals(10000, tp.finalPrice(30, false, 9));
+    }
+
+    @Test
+    @DisplayName("finalPrice: амралтын өдрийн нэмэгдлийн дараа бүлгийн хөнгөлөлт")
+    void weekendGroupDiscountUsesSurchargedPrice() {
+        assertEquals(10200, tp.finalPrice(30, true, 10));
+    }
+
+    @Test
+    @DisplayName("finalPrice: хүүхдийн тасалбарын 20 хувийн амралтын нэмэгдэл")
+    void childWeekendSurcharge() {
+        assertEquals(6000, tp.finalPrice(12, true, 1));
     }
 }
