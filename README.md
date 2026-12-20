@@ -1,5 +1,18 @@
 # Лаб 16 — Кино театрын тасалбарын үнийн логик
 
+## Оюутны мэдээлэл
+
+- Нэр: B.Anar
+- Оюутны код: B170910823
+
+## Хувилбарын мэдээлэл (`results/versions.txt`)
+
+```text
+JDK 17.0.21.0.2 (Microsoft OpenJDK 64-Bit Server VM)
+Apache Maven 3.9.16
+OS: Windows 11 amd64
+```
+
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест · 2026 намар
 
 Энэ репо нь `TicketPricing`-ийн Javadoc спецификацийг шалгах тестүүд, илэрсэн алдааны засвар, CI болон mutation-testing-ийн нотолгоог агуулна. Спецификацийн эх сурвалж нь `src/main/java/mn/edu/must/sqat/TicketPricing.java` файлын Javadoc.
